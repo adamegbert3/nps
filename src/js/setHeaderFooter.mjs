@@ -1,4 +1,5 @@
-import { parkInfoTemplate, footerTemplate } from "./templates.mjs";
+import { parkInfoTemplate, footerTemplate} from "./templates.mjs";
+import { enableNavigation } from "./navigation.mjs";
 
 function setFooter(data) {
   document.querySelector("#park-footer").innerHTML = footerTemplate(data);
@@ -18,7 +19,11 @@ function setHeaderInfo(data) {
     parkInfoTemplate(data);
 }
 
+
+
+
 export default function setHeaderFooter(data) {
     setHeaderInfo(data);
     setFooter(data);
+    enableNavigation();
 }
