@@ -92,8 +92,9 @@
 
 .global-nav.show {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   max-height: 100vh;
+flex-direction: column;
 }
 
 .global-nav__section-heading {
@@ -164,7 +165,45 @@
 }
 
 
+@media (min-width: 768px) {
+  .global-nav > h2 {
+    display: none;
+  }
 
+  .global-nav__list:first-of-type {
+    display: none;
+  }
+
+  .global-nav__submenu {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .global-nav__list {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .global-nav__split-button {
+    background-color: inherit;
+  }
+
+  .global-nav__split-button > button {
+    display: none;
+  }
+
+  .global-nav__submenu {
+    display: flex;
+    flex-direction: column;
+    max-height: fit-content;
+  }
+  
+  .global-nav__submenu a {
+    padding: 0.625rem;
+  }
+}
 
 
 
