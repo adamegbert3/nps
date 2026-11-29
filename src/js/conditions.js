@@ -13,6 +13,9 @@ function setAlerts(alerts) {
 
 
 function setVisitorCenters(visitorCenters) {
+    console.log(visitorCenters[0].name);
+    console.log(visitorCenters[0].id);
+    console.log(visitorCenters[0]);
     const visitorCenterList = document.querySelector(".visitor > details > ul");
     visitorCenterList.innerHTML = "";
     const html = visitorCenters.map(visitorCenterTemplate);

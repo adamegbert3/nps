@@ -38,11 +38,51 @@ export function alertTemplate(alert) {
 
 export function visitorCenterTemplate(visitorCenter) {
   return `<li>
-  <h3>${visitorCenter.name}</h3>
-  <p>${visitorCenter.description}</p>
-  <p>${visitorCenter.directionsInfo}</p>
+
+  <h3><a href="visitor-center.html?id=${visitorCenter.id}">${visitorCenter.name}</a></h3>
   </li>`;
 }
+
+    export function vcInfoTemplate(info) {
+        const img = info.images[0];
+        return `<figure>
+        <img src="${img.url}" alt="${img.altText}">
+        <figcaption>${img.credit}</figcaption>
+      </figure>
+      <p>${info.description}</p>`;
+    }
+    export function vcAddressTemplate(data) {
+      return `<section> <h3>${data.type} Address</h3> <address>
+      <p>${data.line1}</p>
+      <p>${data.city}, ${data.stateCode} ${data.postalCode}</p>
+      </address> </section>`;
+    }
+    export function vcAmenityTemplate(data) {
+      return `<li>${data}</li>`;
+
+    }
+    export function vcDirectionsTemplate(data) {
+      return `<p>${data}</p>`;
+    }
+
+    export function vcContactTemplate(data) {
+      return `<section class="vc-contact-email"> <h3>Email</h3> <a href="email:${data.emailAddresses[0].emailAddress}">Send a Email</a> </section>
+      <section class="vc-contact-phone"> <h3>Phone</h3> <a href="${data.phoneNumbers[0].phoneNumber}">Call us</a> </section>`;
+    }
+
+    export function vcImageTemplate(data) {
+      return `<li><img src="${data.url}" alt="${data.altText}"></li>`;
+    }
+
+    export function vcAddressesListTemplate(data) {
+    const physical = data.find((address) => address.type === "Physical");
+    const mailing = data.find((address) => address.type === "Mailing");
+    let html = vcAddressTemplate(physical);
+    if (mailing) {
+        html += vcAddressTemplate(mailing);
+    }
+    return html;
+    }
 
 
 
